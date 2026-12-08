@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Produk | AJIN MARKET</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #030712;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* === 1. LATAR BELAKANG AMBIENT GLOW UNGU-BIRU & GRID === */
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background-image:
+        linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.4;
+      animation: orbDrift 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: #6366f1;
+      top: -60px;
+      left: -70px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #0ea5e9;
+      bottom: 12%;
+      right: -90px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: #8b5cf6;
+      top: 48%;
+      left: 18%;
+      opacity: 0.24;
+      animation-duration: 15s;
+    }
+
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, 35px) scale(1.12); }
+      100% { transform: translate(-20px, 18px) scale(0.95); }
+    }
+
+    @keyframes fadeUpSmooth {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* === 2. GARIS PROGRES SCROLL & NAVBAR GLASS === */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      z-index: 1000;
+      box-shadow: 0 0 10px rgba(129, 140, 248, 0.7);
+    }
+
+    .navbar {
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(129, 140, 248, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .navbar .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .navbar .nav-links a {
+      font-size: 12px;
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 0.25s ease;
+    }
+
+    .navbar .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.3s ease;
+    }
+
+    .navbar .nav-links a:hover {
+      color: #a5b4fc;
+    }
+
+    .navbar .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* === 3. HEADER KATALOG DENGAN ANIMASI MASUK BERTAHAP === */
+    .store-section {
+      padding: 32px 0 60px;
+    }
+
+    .store-hero-1 {
+      opacity: 0;
+      animation: fadeUpSmooth 0.55s ease-out 0.05s forwards;
+      color: #a5b4fc;
+    }
+
+    .store-hero-2 {
+      opacity: 0;
+      animation: fadeUpSmooth 0.6s ease-out 0.18s forwards;
+      background: linear-gradient(90deg, #ffffff, #a5b4fc, #38bdf8, #ffffff);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation-name: fadeUpSmooth, gradientFlow;
+      animation-duration: 0.6s, 5s;
+      animation-delay: 0.18s, 0.18s;
+      animation-fill-mode: forwards, none;
+      animation-iteration-count: 1, infinite;
+    }
+
+    .store-hero-3 {
+      opacity: 0;
+      animation: fadeUpSmooth 0.6s ease-out 0.3s forwards;
+    }
+
+    .category-title {
+      margin: 32px 0 14px;
+      font-size: 17px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* === 4. GRID & KARTU PRODUK GLASSMORPHISM === */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .product-card {
+      position: relative;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(129, 140, 248, 0.18);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.32s ease,
+                  box-shadow 0.32s ease;
+    }
+
+    /* Efek Kilau Cahaya Menyapu Kartu */
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.14), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .product-card:hover::before,
+    .product-card:active::before {
+      left: 160%;
+    }
+
+    .product-card:hover,
+    .product-card:active {
+      transform: translateY(-4px);
+      border-color: rgba(129, 140, 248, 0.5);
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.2);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 115px;
+      object-fit: contain;
+      background-color: rgba(2, 6, 23, 0.85);
+      padding: 14px;
+      display: block;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .service-banner {
+      width: 100%;
+      height: 115px;
+      background: linear-gradient(135deg, rgba(2, 6, 23, 0.9) 0%, rgba(30, 27, 75, 0.75) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 26px;
+      border-bottom: 1px solid rgba(129, 140, 248, 0.14);
+    }
+
+    .service-banner span {
+      display: inline-block;
+      animation: floatIcon 2.6s ease-in-out infinite;
+    }
+
+    .service-banner span:nth-child(2) { animation-delay: 0.35s; }
+    .service-banner span:nth-child(3) { animation-delay: 0.7s; }
+
+    .product-info {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 10px;
+      font-weight: 700;
+      color: #a5b4fc;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .product-info h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+
+    .product-info p {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.4;
+      margin: 0 0 12px;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(129, 140, 248, 0.14);
+    }
+
+    .price {
+      font-size: 10px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.2;
+    }
+
+    .product-footer .button {
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 7px;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #ffffff;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .product-footer .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+    }
+
+    .product-footer .button:active {
+      transform: scale(0.95);
+    }
+
+    /* === 5. KOTAK INFORMASI REQUEST APLIKASI LAINNYA === */
+    .request-notice {
+      margin-top: 18px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 27, 75, 0.6) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.14);
+    }
+
+    .request-notice-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .request-notice p {
+      margin: 0;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .request-notice strong {
+      color: #a5b4fc;
+    }
+
+    .request-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-request-form {
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-request-form:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-request-wa {
+      background: rgba(99, 102, 241, 0.14);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.38);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    .btn-request-wa:hover {
+      transform: translateY(-2px);
+      background: rgba(99, 102, 241, 0.26);
+    }
+
+    /* === 6. REVEAL SCROLL BERTAHAP (KIRI & KANAN BERGANTIAN) === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.96);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .products-grid .product-card.reveal:nth-child(even) {
+      transition-delay: 0.1s;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* === 7. POP-UP FORM PEMESANAN DENGAN ANIMASI MEMBAL === */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(129, 140, 248, 0.38);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 380px;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65), 0 0 24px rgba(99, 102, 241, 0.2);
+      transform: translateY(20px) scale(0.92);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .modal-product-badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      color: #a5b4fc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background-color: rgba(2, 6, 23, 0.9);
+      border: 1px solid rgba(129, 140, 248, 0.24);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 13px;
+      font-family: inherit;
+      box-sizing: border-box;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      flex: 2;
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <!-- LATAR BELAKANG AMBIENT GLOW -->
+  <div class="bg-ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- GARIS PROGRES SCROLL -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="Index.html" class="logo">AJIN<span>.</span></a>
+      <nav class="nav-links">
+        <a href="Index.html">&larr; Portofolio</a>
+        <a href="#game">Akun Game</a>
+        <a href="#sosmed">Sosmed</a>
+        <a href="#premium">App Premium</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="store-section">
+      <div class="container">
+        <div class="section-label store-hero-1">KATALOG TOKO DIGITAL</div>
+        <h1 class="store-hero-2">Jelajahi Produk AJIN MARKET.</h1>
+        <p class="store-hero-3">
+          Pilih kategori produk digital yang kamu butuhkan, isi nama pemesan,
+          lalu lanjutkan langsung ke WhatsApp Admin.
+        </p>
+
+        <!-- KATEGORI 1: PENJUALAN AKUN GAME -->
+        <h2 class="category-title reveal" id="game">🎮 Penjualan Akun Game</h2>
+        <div class="products-grid">
+          <div class="product-card reveal">
+            <img src="ml.jpg" alt="Mobile Legends" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">AKUN GAME</span>
+              <h3>MOBILE LEGENDS (ML)</h3>
+              <p>Akun MLBB siap pakai, skin lengkap &amp; aman.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Akun Mobile Legends (ML)')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="ff.jpg" alt="Free Fire" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">AKUN GAME</span>
+              <h3>FREE FIRE (FF)</h3>
+              <p>Akun FF old / sultan bergaransi aman.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Akun Free Fire (FF)')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="pubg.jpg" alt="PUBG Mobile" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">AKUN GAME</span>
+              <h3>PUBG MOBILE</h3>
+              <p>Akun PUBG tier tinggi siap mabar.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Akun PUBG Mobile')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="roblox.jpg" alt="Roblox" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">AKUN GAME</span>
+              <h3>ROBLOX</h3>
+              <p>Akun Roblox item langka &amp; robux ready.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Akun Roblox')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="HOK.jpg" alt="Honor of Kings" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">AKUN GAME</span>
+              <h3>HONOR OF KINGS (HOK)</h3>
+              <p>Akun HOK level tinggi &amp; hero lengkap.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Akun Honor of Kings (HOK)')">Pesan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KATEGORI 2: PENJUALAN AKUN MEDIA SOSIAL -->
+        <h2 class="category-title reveal" id="sosmed">📱 Penjualan Akun Media Sosial</h2>
+        <div class="products-grid">
+          <div class="product-card reveal">
+            <img src="tiktok.jpg" alt="Akun TikTok" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">AKUN MEDIA SOSIAL</span>
+              <h3>AKUN TIKTOK</h3>
+              <p>Akun TikTok siap pakai untuk konten &amp; branding.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Akun TikTok')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="instagram.jpg" alt="Akun Instagram" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">AKUN MEDIA SOSIAL</span>
+              <h3>AKUN INSTAGRAM</h3>
+              <p>Akun Instagram siap pakai followers aktif.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Akun Instagram')">Pesan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KATEGORI 3: APLIKASI PREMIUM -->
+        <h2 class="category-title reveal" id="premium">✨ Aplikasi Premium</h2>
+        <div class="products-grid">
+          <div class="product-card reveal">
+            <img src="Netflix.jpg" alt="Netflix Premium" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">STREAMING FILM</span>
+              <h3>NETFLIX PREMIUM</h3>
+              <p>Akun Netflix UHD 4K private &amp; sharing bergaransi penuh.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Netflix Premium')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="Spotify.jpg" alt="Spotify Premium" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">STREAMING MUSIK</span>
+              <h3>SPOTIFY PREMIUM</h3>
+              <p>Dengarkan musik bebas iklan &amp; unduh offline sepuasnya.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Spotify Premium')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="canva.jpg" alt="Canva Pro" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">DESAIN GRAFIS</span>
+              <h3>CANVA PRO</h3>
+              <p>Akses penuh seluruh template, font, dan elemen premium.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Canva Pro')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="YouTube.jpg" alt="YouTube Premium" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">VIDEO &amp; MUSIK</span>
+              <h3>YOUTUBE PREMIUM</h3>
+              <p>Nonton bebas iklan, putar di latar belakang, + YT Music.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('YouTube Premium')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="capcut.jpg" alt="CapCut Pro" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">EDITING VIDEO</span>
+              <h3>CAPCUT PRO</h3>
+              <p>Buka semua efek transisi, filter, dan fitur AI editing Pro.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('CapCut Pro')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card reveal">
+            <img src="am.jpg" alt="Alight Motion Pro" onerror="this.style.display='none'" />
+            <div class="product-info">
+              <span class="product-cat">MOTION GRAPHICS</span>
+              <h3>ALIGHT MOTION PRO</h3>
+              <p>Export video tanpa watermark, XML preset &amp; efek lengkap.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Alight Motion (AM) Pro')">Pesan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFO REQUEST APLIKASI LAINNYA -->
+        <div class="request-notice reveal">
+          <div class="request-notice-header">
+            <span>💬 Aplikasi yang Kamu Cari Belum Ada di Daftar?</span>
+          </div>
+          <p>
+            Tenang! Jika aplikasi premium lain yang kamu butuhkan (seperti Disney+, Viu, Vidio,
+            Bstation, ChatGPT Plus, dan lainnya) belum tercantum di katalog atas, silakan hubungi
+            langsung WhatsApp Admin di <strong>0831-7555-1641</strong> untuk menanyakan stok dan harga.
+          </p>
+          <div class="request-actions">
+            <button type="button" class="btn-request-form" onclick="bukaForm('Request Aplikasi Premium Lainnya')">
+              Isi Form Request &rarr;
+            </button>
+            <a href="https://wa.me/6283175551641?text=Halo%20Admin%20AJIN%20MARKET,%20saya%20mau%20tanya%20ketersediaan%20aplikasi%20premium%20lainnya." target="_blank" class="btn-request-wa">
+              Chat WA Admin &nearr;
+            </a>
+          </div>
+        </div>
+
+        <!-- KATEGORI 4: LAYANAN KEBUTUHAN SOSMED -->
+        <h2 class="category-title reveal" id="layanan">🚀 Layanan Kebutuhan Sosmed</h2>
+        <div class="products-grid">
+          <div class="product-card reveal">
+            <div class="service-banner">
+              <span>📈</span>
+              <span>❤️</span>
+              <span>💬</span>
+            </div>
+            <div class="product-info">
+              <span class="product-cat">LAYANAN SOSMED</span>
+              <h3>SUNTIK FOLLOWERS, LIKE, &amp; VIEWS</h3>
+              <p>Layanan penambah interaksi TikTok, Instagram, &amp; YouTube proses cepat.</p>
+              <div class="product-footer">
+                <span class="price">Berdasarkan Request</span>
+                <button type="button" class="button" onclick="bukaForm('Suntik Followers, Like, & Views')">Pesan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL FORM ISI NAMA SEBELUM KE WA -->
+  <div class="modal-overlay" id="orderModal" onclick="tutupJikaLuar(event)">
+    <div class="modal-box">
+      <h3>Form Pemesanan</h3>
+      <div class="modal-product-badge" id="labelProduk">Produk: -</div>
+
+      <div class="form-group">
+        <label for="namaPembeli">Nama Kamu *</label>
+        <input type="text" id="namaPembeli" placeholder="Masukkan nama kamu..." />
+      </div>
+
+      <div class="form-group">
+        <label for="catatanOrder">Detail / Request (Opsional)</label>
+        <textarea id="catatanOrder" rows="2" placeholder="Contoh: Nama aplikasi, durasi langganan, atau spek akun..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" onclick="tutupForm()">Batal</button>
+        <button type="button" class="btn-submit" onclick="kirimKeWA()">Lanjut ke WhatsApp &nearr;</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Adzin Dhiaul Jadid &bull; AJIN MARKET</p>
+    </div>
+  </footer>
+
+  <script>
+    const NOMOR_WA = "6283175551641";
+    let produkDipilih = "";
+
+    function bukaForm(namaProduk) {
+      produkDipilih = namaProduk;
+      document.getElementById("labelProduk").textContent = "Produk: " + namaProduk;
+      document.getElementById("catatanOrder").value = "";
+      document.getElementById("orderModal").classList.add("active");
+      setTimeout(() => document.getElementById("namaPembeli").focus(), 150);
+    }
+
+    function tutupForm() {
+      document.getElementById("orderModal").classList.remove("active");
+    }
+
+    function tutupJikaLuar(event) {
+      if (event.target.id === "orderModal") {
+        tutupForm();
+      }
+    }
+
+    function kirimKeWA() {
+      const nama = document.getElementById("namaPembeli").value.trim();
+      const catatan = document.getElementById("catatanOrder").value.trim();
+
+      if (!nama) {
+        alert("Isi nama kamu dulu sebelum lanjut ke WhatsApp ya!");
+        document.getElementById("namaPembeli").focus();
+        return;
+      }
+
+      let pesan = `Halo Admin AJIN MARKET, saya *${nama}*.\nSaya mau pesan: *${produkDipilih}*`;
+      if (catatan) {
+        pesan += `\nDetail / Request: ${catatan}`;
+      }
+
+      const urlWA = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, "_blank");
+      tutupForm();
+    }
+
+    // ANIMASI SCROLL REVEAL
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // GARIS PROGRES SCROLL DI ATAS LAYAR
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scrollProgress").style.width = percent + "%";
+    });
+  </script>
+</body>
+</html>
