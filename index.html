@@ -12,8 +12,54 @@
 
     body {
       background-color: #02050e;
+      color: #f8fafc;
       overflow-x: hidden;
       position: relative;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 16px;
+      box-sizing: border-box;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 6px 0 10px;
+      line-height: 1.25;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
     }
 
     /* === 1. LATAR BELAKANG LANGIT BERBINTANG & NEBULA UNGU-BIRU === */
@@ -243,7 +289,7 @@
     }
 
     .floating-pill-nav {
-      max-width: 560px;
+      max-width: 620px;
       margin: 0 auto;
       background: rgba(8, 14, 30, 0.78);
       backdrop-filter: blur(14px);
@@ -274,6 +320,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .pill-links a {
@@ -685,6 +732,13 @@
       border: none;
     }
 
+    .site-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      padding: 0 16px 32px;
+    }
+
     /* SCROLL REVEAL */
     .reveal {
       opacity: 0;
@@ -732,11 +786,12 @@
   <!-- FLOATING PILL NAVBAR -->
   <div class="floating-nav-wrap">
     <header class="floating-pill-nav">
-      <a href="Index.html" class="logo">AJIN<span>.</span></a>
+      <a href="index.html" class="logo">AJIN<span>.</span></a>
       <nav class="pill-links">
         <a href="#portofolio">Portofolio</a>
         <a href="#tentang">Tentang</a>
         <a href="#proyek">Proyek</a>
+        <a href="editor.html">Editor</a>
         <a href="store.html">Katalog Toko</a>
       </nav>
     </header>
@@ -748,20 +803,17 @@
       <div class="container">
         <div class="section-label hero-stagger hero-stagger-1">DIGITAL ENTREPRENEUR &amp; STUDENT</div>
         <h1 class="hero-stagger hero-stagger-2">
-          Halo, Saya Adzin Dhiaul Jadid.
-          <span class="hero-subtitle">Pelajar TJKT &amp; Digital Business Enthusiast.</span>
+          Adzin Dhiaul Jadid
+          <span class="hero-subtitle">Portofolio &amp; Bisnis Digital</span>
         </h1>
         <p class="hero-stagger hero-stagger-3">
-          Siswa kelas XI TJKT di SMK Ma'arif 1 Nanggulan yang tertarik pada teknologi
-          jaringan dan bisnis digital.
+          Pelajar dengan ketertarikan pada jaringan komputer, konfigurasi server, video editing, dan pengelolaan katalog produk digital secara mandiri.
         </p>
 
-        <div class="hero-stagger hero-stagger-4">
-          <div class="profile-card-box">
-            <img src="profil.jpg" alt="Foto Adzin Dhiaul Jadid" />
-            <h3>Adzin Dhiaul Jadid</h3>
-            <p>Pelajar TJKT &amp; Digital Entrepreneur</p>
-          </div>
+        <div class="profile-card-box hero-stagger hero-stagger-4">
+          <img src="profil.jpg" alt="Foto Profil Adzin Dhiaul Jadid" />
+          <h3>Adzin Dhiaul Jadid</h3>
+          <p>Jaringan Komputer • Video Editing • Toko Digital</p>
         </div>
       </div>
     </section>
@@ -769,91 +821,80 @@
     <!-- TENTANG SAYA -->
     <section class="portfolio-section" id="tentang">
       <div class="container">
-        <div class="reveal">
-          <div class="section-label">TENTANG SAYA</div>
-          <h2>Teknologi, Bisnis, &amp; Kreativitas Digital.</h2>
-          <p>
-            Mengenal latar belakang pendidikan, identitas, serta keahlian yang sedang
-            saya kembangkan.
-          </p>
-        </div>
+        <div class="section-label reveal">TENTANG SAYA</div>
+        <h2 class="section-title reveal">Profil Singkat &amp; Keahlian.</h2>
+        <p class="section-subtitle reveal">
+          Kombinasi skill teknologi jaringan, editing video, dan manajemen bisnis digital.
+        </p>
 
         <div class="cards-stack">
           <div class="info-card reveal">
-            <h3>Profil &amp; Pendidikan</h3>
+            <span class="card-tag">BIODATA</span>
+            <h3>Informasi Pribadi</h3>
             <p>
-              Saya Adzin, siswa jurusan Teknik Jaringan Komputer dan Telekomunikasi
-              (TJKT) yang memiliki ketertarikan pada perkembangan teknologi dan juga
-              bisnis digital. Selain mempelajari dasar-dasar jaringan komputer, saya
-              juga menjalankan bisnis online di marketplace yang berfokus pada penjualan
-              jasa kebutuhan media sosial maupun kebutuhan digital lainnya. Saya juga
-              memiliki hobi bermain voli ketika memiliki waktu luang.
+              Fokus belajar praktik infrastruktur jaringan, administrasi server Linux, editing konten visual, serta layanan produk digital.
             </p>
-
             <div class="bio-grid">
               <div class="bio-item">
                 <span>Nama Lengkap</span>
                 <strong>Adzin Dhiaul Jadid</strong>
               </div>
               <div class="bio-item">
-                <span>Status</span>
-                <strong>Pelajar &amp; Digital Entrepreneur</strong>
+                <span>Bidang Minat</span>
+                <strong>Jaringan &amp; Multimedia</strong>
               </div>
               <div class="bio-item">
-                <span>Pendidikan</span>
-                <strong>SMK Ma'arif 1 Nanggulan</strong>
+                <span>Fokus Praktik</span>
+                <strong>Linux Server &amp; Editing</strong>
               </div>
               <div class="bio-item">
-                <span>Kelas</span>
-                <strong>XI TJKT</strong>
+                <span>Bisnis Digital</span>
+                <strong>AJIN MARKET</strong>
               </div>
               <div class="bio-item">
-                <span>Hobi</span>
-                <strong>Bermain Voli</strong>
+                <span>Alat Kerja</span>
+                <strong>Acode, GitHub, AM &amp; CapCut</strong>
               </div>
               <div class="bio-item">
-                <span>Wilayah</span>
-                <strong>Yogyakarta</strong>
+                <span>Pemesanan</span>
+                <strong>Langsung via WhatsApp</strong>
               </div>
             </div>
           </div>
 
           <div class="info-card reveal">
+            <span class="card-tag">KEAHLIAN</span>
             <h3>Keahlian yang Sedang Dikembangkan</h3>
             <p>
-              Kombinasi skill teknologi jaringan dan manajemen bisnis digital.
+              Terus mengasah kemampuan teknis jaringan, editing video, dan pengelolaan katalog digital.
             </p>
             <div class="skills-pills">
               <span class="skill-pill">Dasar Jaringan Komputer</span>
+              <span class="skill-pill">Debian &amp; Server ASJ</span>
+              <span class="skill-pill">Alight Motion &amp; CapCut</span>
               <span class="skill-pill">Jual Beli Akun Game</span>
-              <span class="skill-pill">Kebutuhan Sosmed</span>
-              <span class="skill-pill">Aplikasi Premium</span>
-              <span class="skill-pill">Manajemen Toko Digital</span>
+              <span class="skill-pill">Aplikasi Premium &amp; Sosmed</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PROYEK UTAMA -->
+    <!-- PROYEK & BISNIS -->
     <section class="portfolio-section" id="proyek">
       <div class="container">
-        <div class="reveal">
-          <div class="section-label">PROYEK &amp; BISNIS</div>
-          <h2>Karya &amp; Layanan yang Dijalankan.</h2>
-          <p>
-            Dua fokus utama yang sedang saya kerjakan di bidang jaringan komputer dan
-            bisnis digital.
-          </p>
-        </div>
+        <div class="section-label reveal">PROYEK &amp; BISNIS</div>
+        <h2 class="section-title reveal">Karya &amp; Layanan yang Dijalankan.</h2>
+        <p class="section-subtitle reveal">
+          Fokus utama yang sedang dijalankan di bidang jaringan komputer, video editing, dan bisnis digital.
+        </p>
 
         <div class="cards-stack">
           <div class="info-card project-card reveal">
             <span class="card-tag">BISNIS DIGITAL</span>
             <h3>AJIN MARKET</h3>
             <p>
-              Katalog produk dan layanan digital yang terhubung langsung ke WhatsApp
-              untuk mempermudah pemesanan.
+              Katalog produk dan layanan digital yang terhubung langsung ke WhatsApp untuk mempermudah pemesanan.
             </p>
             <div class="project-links">
               <a href="store.html" class="btn-primary-sm">Buka Katalog Toko &rarr;</a>
@@ -864,13 +905,22 @@
             <span class="card-tag">TEKNIK JARINGAN &amp; SERVER</span>
             <h3>Konfigurasi Server &amp; Hosting</h3>
             <p>
-              Praktik instalasi dan konfigurasi infrastruktur jaringan, manajemen
-              server berbasis Linux, pengaturan DNS, Web Server, serta dokumentasi
-              topologi jaringan sekolah.
+              Praktik instalasi dan konfigurasi infrastruktur jaringan, manajemen server berbasis Linux, pengaturan DNS, Web Server, serta dokumentasi topologi jaringan.
             </p>
             <div class="project-links">
               <a href="jaringan.html" class="btn-outline-sm">Detail Jaringan</a>
               <a href="laporan-jaringan.html" class="btn-outline-sm">Laporan Praktik</a>
+            </div>
+          </div>
+
+          <div class="info-card project-card reveal">
+            <span class="card-tag">MULTIMEDIA &amp; VIDEO EDITING</span>
+            <h3>Editor Alight Motion &amp; CapCut</h3>
+            <p>
+              Layanan editing video pendek, velocity beat sync, montage game, hingga konten cinematic untuk TikTok, Reels, dan Shorts.
+            </p>
+            <div class="project-links">
+              <a href="editor.html" class="btn-primary-sm">Buka Katalog Editor &rarr;</a>
             </div>
           </div>
         </div>
@@ -878,14 +928,13 @@
     </section>
 
     <!-- BANNER KATALOG TOKO DI PALING BAWAH -->
-    <section class="bottom-store-cta reveal">
+    <section class="bottom-store-cta">
       <div class="container">
-        <div class="store-cta-box">
-          <span class="store-cta-label">TOKO DIGITAL &bull; AJIN MARKET</span>
+        <div class="store-cta-box reveal">
+          <span class="store-cta-label">TOKO DIGITAL • AJIN MARKET</span>
           <h2>Butuh Akun Game, Sosmed, atau Aplikasi Premium?</h2>
           <p>
-            Cek daftar lengkap produk digital siap pakai di katalog AJIN MARKET
-            dan pesan langsung melalui WhatsApp Admin.
+            Cek daftar lengkap produk digital siap pakai di katalog AJIN MARKET dan pesan langsung melalui WhatsApp Admin.
           </p>
           <a href="store.html" class="button">Kunjungi Katalog Toko &rarr;</a>
         </div>
@@ -893,65 +942,64 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Adzin Dhiaul Jadid &bull; Portofolio &amp; AJIN MARKET</p>
-    </div>
+  <footer class="site-footer">
+    &copy; 2026 Adzin Dhiaul Jadid • Portofolio &amp; AJIN MARKET
   </footer>
 
   <script>
-    // 1. PENGHITUNG LOADING 0% - 100% (HANYA 1X PER SESI KUNJUNGAN)
-    let persen = 0;
-    const textPercent = document.getElementById("splashPercent");
-    const barFill = document.getElementById("splashFill");
-    const splashBox = document.getElementById("welcomeSplash");
+    const splash = document.getElementById("welcomeSplash");
+    const splashPercent = document.getElementById("splashPercent");
+    const splashFill = document.getElementById("splashFill");
+    let splashDone = false;
 
     function selesaiSplash() {
-      if (splashBox && !splashBox.classList.contains("hide")) {
-        splashBox.classList.add("hide");
-        document.body.classList.add("page-ready");
-      }
-    }
-
-    if (sessionStorage.getItem("sudahLihatSplash") === "true") {
-      if (splashBox) splashBox.style.display = "none";
+      if (splashDone) return;
+      splashDone = true;
+      if (splashPercent) splashPercent.textContent = "100%";
+      if (splashFill) splashFill.style.width = "100%";
+      if (splash) splash.classList.add("hide");
       document.body.classList.add("page-ready");
-    } else {
-      sessionStorage.setItem("sudahLihatSplash", "true");
-      const timerLoading = setInterval(() => {
-        persen += 4;
-        if (persen >= 100) {
-          persen = 100;
-          clearInterval(timerLoading);
-          setTimeout(selesaiSplash, 250);
-        }
-        if (textPercent) textPercent.textContent = persen + "%";
-        if (barFill) barFill.style.width = persen + "%";
-      }, 55);
+      aktifkanReveal();
     }
 
-    // 2. ANIMASI MUNCUL SAAT DI-SCROLL
-    const revealElements = document.querySelectorAll(".reveal");
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    revealElements.forEach((el) => revealObserver.observe(el));
+    let progress = 0;
+    const counterInterval = setInterval(() => {
+      progress += Math.floor(Math.random() * 14) + 8;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(counterInterval);
+        if (splashPercent) splashPercent.textContent = "100%";
+        if (splashFill) splashFill.style.width = "100%";
+        setTimeout(selesaiSplash, 200);
+      } else {
+        if (splashPercent) splashPercent.textContent = progress + "%";
+        if (splashFill) splashFill.style.width = progress + "%";
+      }
+    }, 65);
 
-    // 3. GARIS PROGRES SCROLL DI ATAS LAYAR
+    setTimeout(selesaiSplash, 1800);
+
+    function aktifkanReveal() {
+      const reveals = document.querySelectorAll(".reveal");
+      reveals.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          el.classList.add("active");
+        }
+      });
+    }
+
     window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
+      const scrollProgress = document.getElementById("scrollProgress");
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.getElementById("scrollProgress").style.width = percent + "%";
-    });
+      if (scrollProgress && docHeight > 0) {
+        const pct = (window.scrollY / docHeight) * 100;
+        scrollProgress.style.width = Math.min(100, Math.max(0, pct)) + "%";
+      }
+      aktifkanReveal();
+    }, { passive: true });
+
+    window.addEventListener("load", aktifkanReveal);
   </script>
 </body>
 </html>
