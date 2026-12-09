@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor Alight Motion & CapCut | Ajin</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #050816;
+      color: #f1f5f9;
+      min-height: 100vh;
+      padding: 24px 16px 56px;
+      background-image: radial-gradient(circle at top, rgba(99, 102, 241, 0.2), transparent 55%);
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container { max-width: 780px; margin: 0 auto; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .back-link {
+      color: #cbd5e1; text-decoration: none; font-size: 14px;
+      padding: 8px 14px; border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px; background: rgba(15, 23, 42, 0.8);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+      border-color: #818cf8;
+      color: #ffffff;
+    }
+
+    .badge {
+      font-size: 12px; color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      padding: 6px 12px; border-radius: 999px;
+    }
+
+    .hero-anim {
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    .subtitle { color: #94a3b8; font-size: 14px; line-height: 1.55; margin-bottom: 20px; }
+
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+    }
+
+    .tab-btn {
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.85); color: #cbd5e1;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(129, 140, 248, 0.5);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border-color: #818cf8; color: #ffffff; font-weight: 600;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card.reveal-in {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .grid .card:nth-child(1) { animation-delay: 0.18s; }
+    .grid .card:nth-child(2) { animation-delay: 0.25s; }
+    .grid .card:nth-child(3) { animation-delay: 0.32s; }
+    .grid .card:nth-child(4) { animation-delay: 0.39s; }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(129, 140, 248, 0.5);
+      box-shadow: 0 14px 28px rgba(2, 6, 23, 0.55);
+    }
+
+    .card-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+    }
+
+    .app-badge {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .app-badge.am {
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.45);
+    }
+
+    .app-badge.cc {
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .tag {
+      font-size: 11px; color: #93c5fd; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+
+    .card h2 { font-size: 17px; color: #f8fafc; margin-top: 2px; }
+    .desc { font-size: 13.5px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px; }
+
+    .specs {
+      list-style: none; font-size: 12.5px; color: #94a3b8;
+      margin-bottom: 16px; display: flex; flex-direction: column; gap: 5px;
+    }
+
+    .specs li::before { content: "• "; color: #818cf8; }
+
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .price { font-size: 15px; font-weight: 700; color: #e0e7ff; }
+
+    .btn-order {
+      padding: 8px 14px; border-radius: 9px; text-decoration: none;
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #ffffff; font-size: 13px; font-weight: 600;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-order:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .hidden { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .topbar, .hero-anim, .tabs, .card, .card.reveal-in {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="index.html" class="back-link">&larr; Portofolio</a>
+      <span class="badge">Video Editing • AM & CapCut</span>
+    </div>
+
+    <div class="hero-anim">
+      <h1>Jasa & Karya Editor Video</h1>
+      <p class="subtitle">
+        Layanan editing video pendek untuk TikTok, Reels, Shorts, maupun montage game menggunakan Alight Motion & CapCut.
+      </p>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-filter="all">Semua Layanan</button>
+      <button type="button" class="tab-btn" data-filter="am">Alight Motion</button>
+      <button type="button" class="tab-btn" data-filter="capcut">CapCut</button>
+    </div>
+
+    <div class="grid" id="catalogGrid">
+      <article class="card" data-app="am">
+        <div>
+          <div class="card-header">
+            <div class="app-badge am">AM</div>
+            <div>
+              <div class="tag">Alight Motion</div>
+              <h2>Edit JJ / Velocity Beat Sync</h2>
+            </div>
+          </div>
+          <p class="desc">
+            Transisi mulus, efek shake/glow presisi ketukan musik, dan keyframe custom cocok untuk foto maupun klip pendek.
+          </p>
+          <ul class="specs">
+            <li>Resolusi 1080p 60fps</li>
+            <li>Bisa request lagu & preset</li>
+            <li>Revisi ringan 1x</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="price">Mulai Rp10.000</span>
+          <a class="btn-order" target="_blank" href="https://wa.me/6280000000000?text=Halo%20Ajin,%20saya%20mau%20order%20Edit%20Alight%20Motion%20Velocity">Pesan</a>
+        </div>
+      </article>
+
+      <article class="card" data-app="am">
+        <div>
+          <div class="card-header">
+            <div class="app-badge am">AM</div>
+            <div>
+              <div class="tag">Alight Motion</div>
+              <h2>Montage Game & Highlight</h2>
+            </div>
+          </div>
+          <p class="desc">
+            Kumpulan momen highlight ML, FF, PUBG, atau HOK dengan color grading tajam dan efek transisi dinamis.
+          </p>
+          <ul class="specs">
+            <li>Durasi 15–45 detik</li>
+            <li>Color grading & sound effect</li>
+            <li>Export 1080p 60fps</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="price">Mulai Rp15.000</span>
+          <a class="btn-order" target="_blank" href="https://wa.me/6280000000000?text=Halo%20Ajin,%20saya%20mau%20order%20Montage%20Game%20Alight%20Motion">Pesan</a>
+        </div>
+      </article>
+
+      <article class="card" data-app="capcut">
+        <div>
+          <div class="card-header">
+            <div class="app-badge cc">CC</div>
+            <div>
+              <div class="tag">CapCut</div>
+              <h2>Konten TikTok / Reels / Shorts</h2>
+            </div>
+          </div>
+          <p class="desc">
+            Pemotongan rapi, teks subtitle estetik, transisi halus, dan backsound pas untuk konten harian atau promosi produk.
+          </p>
+          <ul class="specs">
+            <li>Rasio 9:16 siap upload</li>
+            <li>Auto/custom caption rapi</li>
+            <li>Pengerjaan cepat</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="price">Mulai Rp10.000</span>
+          <a class="btn-order" target="_blank" href="https://wa.me/6280000000000?text=Halo%20Ajin,%20saya%20mau%20order%20Edit%20Konten%20CapCut">Pesan</a>
+        </div>
+      </article>
+
+      <article class="card" data-app="capcut">
+        <div>
+          <div class="card-header">
+            <div class="app-badge cc">CC</div>
+            <div>
+              <div class="tag">CapCut</div>
+              <h2>Video Cinematic / Tugas Sekolah</h2>
+            </div>
+          </div>
+          <p class="desc">
+            Penyusunan alur cerita, color grading sinematik, slow-motion halus, dan audio mixing untuk vlog atau tugas proyek.
+          </p>
+          <ul class="specs">
+            <li>Durasi hingga 3 menit</li>
+            <li>Rasio 16:9 atau 9:16</li>
+            <li>Free revisi 2x</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="price">Mulai Rp20.000</span>
+          <a class="btn-order" target="_blank" href="https://wa.me/6280000000000?text=Halo%20Ajin,%20saya%20mau%20order%20Video%20Cinematic%20CapCut">Pesan</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const cards = document.querySelectorAll("#catalogGrid .card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          const shouldShow = filter === "all" || card.dataset.app === filter;
+          card.classList.toggle("hidden", !shouldShow);
+          if (shouldShow) {
+            card.classList.remove("reveal-in");
+            void card.offsetWidth;
+            card.classList.add("reveal-in");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
